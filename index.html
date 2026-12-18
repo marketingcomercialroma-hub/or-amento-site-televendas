@@ -18,7 +18,7 @@
      - DIAS_A_FRENTE -> até quantos dias o calendário vai
      ===================================================== -->
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <div class="ro-wrap" id="ro-orcamento">
 
@@ -314,6 +314,37 @@
     .ro-wrap .ro-input.is-invalid { border-color: var(--ro-red); }
     .ro-wrap .ro-input--plate { text-transform: uppercase; letter-spacing: 2px; font-family: 'Montserrat', sans-serif; font-weight: 800; }
 
+    /* Bloco de endereço (CEP) */
+    .ro-addr-head { grid-column: 1 / -1; margin-top: 8px; padding-top: 18px; border-top: 1px dashed var(--ro-line); }
+    .ro-addr-head h3 { font-size: 15px; font-weight: 900; color: var(--ro-navy); text-transform: uppercase; }
+    .ro-addr-head p { font-size: 13px; color: var(--ro-gray); margin-top: 2px; }
+    .ro-addr-head p.is-required { color: var(--ro-red); font-weight: 600; }
+    .ro-addr { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ro-addr[hidden], .ro-cep-tip[hidden], .ro-wrap .ro-link-btn[hidden] { display: none; }
+    .ro-field--full { grid-column: 1 / -1; }
+    .ro-cep-status { font-size: 12.5px; min-height: 18px; color: var(--ro-gray); display: flex; align-items: center; gap: 6px; }
+    .ro-cep-status.is-loading::before {
+        content: ""; width: 12px; height: 12px; border-radius: 50%;
+        border: 2px solid var(--ro-line); border-top-color: var(--ro-navy); animation: roSpin 0.7s linear infinite;
+    }
+    @keyframes roSpin { to { transform: rotate(360deg); } }
+    .ro-cep-status.is-ok { color: #15803d; font-weight: 600; }
+    .ro-cep-status.is-erro { color: var(--ro-red); font-weight: 600; }
+    .ro-wrap .ro-link-btn {
+        background: none; border: 0; padding: 4px 0; margin: 0; cursor: pointer; box-shadow: none;
+        font-size: 13px; font-weight: 700; color: var(--ro-navy); text-decoration: underline; text-underline-offset: 3px;
+    }
+    .ro-wrap .ro-link-btn:hover { color: var(--ro-red); background: none; }
+    .ro-cep-tip {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        background: #ecfdf3; border-left: 4px solid #22c55e; border-radius: 10px; padding: 12px 14px;
+        font-size: 13.5px; color: #14532d;
+    }
+    .ro-wrap .ro-cep-tip button {
+        background: var(--ro-navy); color: var(--ro-yellow); border: 0; border-radius: 50px; cursor: pointer;
+        padding: 9px 16px; font-size: 12.5px; font-weight: 800; text-transform: uppercase; box-shadow: none;
+    }
+
     .ro-step-send {
         margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--ro-line);
         display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -438,7 +469,7 @@
     /* Faixa final: nota no Google + botão para o atendente */
     .ro-trust-bar {
         margin-top: 34px; background: #fff; border-radius: 18px; padding: 20px 26px;
-        display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+        display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
         box-shadow: 0 16px 36px rgba(0,0,0,0.25);
     }
     .ro-trust-rating { display: flex; align-items: center; gap: 14px; }
@@ -447,7 +478,7 @@
     .ro-stars svg { width: 18px; height: 18px; }
     .ro-trust-rating small { display: block; font-size: 13px; color: var(--ro-gray); margin-top: 3px; }
     .ro-trust-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .ro-trust-cta p { font-size: 14px; color: var(--ro-navy); font-weight: 700; max-width: 260px; line-height: 1.35; }
+    .ro-trust-cta p { font-size: 16px; color: var(--ro-navy); font-weight: 700; line-height: 1.35; }
     .ro-wrap .ro-trust-btn {
         display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
         background: var(--ro-wpp); color: #fff; border-radius: 50px; padding: 14px 26px;
@@ -512,7 +543,7 @@
         .ro-cal-legend { gap: 8px 14px; }
         .ro-periods { grid-template-columns: 1fr 1fr; }
         .ro-period { flex-direction: column; text-align: center; padding: 16px 10px; gap: 8px; }
-        .ro-fields { grid-template-columns: 1fr; }
+        .ro-fields, .ro-addr { grid-template-columns: 1fr; }
         .ro-wrap .ro-send--inline { width: 100%; min-width: 0; padding: 15px 16px; font-size: 14px; }
         .ro-trust { padding: 54px 16px 60px; }
         .ro-trust-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -577,7 +608,6 @@
         <h1>Monte seu orçamento e <span>receba no WhatsApp</span></h1>
         <p class="ro-hero-sub">Escolha o serviço, a loja e o melhor dia para você. A mensagem chega pronta para o nosso televendas, que retorna com valores e todas as informações da loja.</p>
         <div class="ro-hero-pills">
-            <span class="ro-pill"><svg aria-hidden="true"><use href="#ro-i-relogio"></use></svg> Sem hora marcada: atendimento por ordem de chegada</span>
             <span class="ro-pill"><svg aria-hidden="true"><use href="#ro-i-store"></use></svg> 13 lojas na Grande São Paulo</span>
             <span class="ro-pill"><svg aria-hidden="true"><use href="#ro-i-selo"></use></svg> Revendedor Oficial Goodyear</span>
         </div>
@@ -716,10 +746,50 @@
                     <label for="ro-placa">Placa <span>(opcional)</span></label>
                     <input class="ro-input ro-input--plate" id="ro-placa" type="text" maxlength="7" placeholder="ABC1D23" autocomplete="off">
                 </div>
-                <div class="ro-field ro-field--full">
-                    <label for="ro-veiculo">Veículo <em>*</em> <span>(modelo e ano)</span></label>
-                    <input class="ro-input" id="ro-veiculo" type="text" placeholder="Ex.: Onix 1.0 2022">
+                <div class="ro-field">
+                    <label for="ro-modelo">Modelo do veículo <em>*</em></label>
+                    <input class="ro-input" id="ro-modelo" type="text" placeholder="Ex.: Onix 1.0 LT" autocomplete="off">
                 </div>
+                <div class="ro-field">
+                    <label for="ro-ano">Ano <em>*</em></label>
+                    <input class="ro-input" id="ro-ano" type="text" inputmode="numeric" maxlength="4" placeholder="Ex.: 2022" autocomplete="off">
+                </div>
+
+                <!-- ENDEREÇO POR CEP: o cliente digita o CEP e o resto se preenche sozinho -->
+                <div class="ro-field--full ro-addr-head">
+                    <h3>Seu endereço</h3>
+                    <p id="ro-cep-ajuda">Ajuda o vendedor a indicar a loja mais perto de você.</p>
+                </div>
+                <div class="ro-field">
+                    <label for="ro-cep">CEP <span id="ro-cep-tag">(opcional)</span></label>
+                    <input class="ro-input" id="ro-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code">
+                    <p class="ro-cep-status" id="ro-cep-status" aria-live="polite"></p>
+                </div>
+                <div class="ro-field">
+                    <label for="ro-numero">Número <span>(opcional)</span></label>
+                    <input class="ro-input" id="ro-numero" type="text" inputmode="numeric" maxlength="10" placeholder="Ex.: 120" autocomplete="off">
+                </div>
+                <div class="ro-field--full">
+                    <button type="button" class="ro-link-btn" id="ro-sem-cep">Não sei meu CEP, prefiro digitar o endereço</button>
+                </div>
+                <!-- Aparece depois da busca do CEP (ou ao tocar no botão acima) -->
+                <div class="ro-addr ro-field--full" id="ro-addr" hidden>
+                    <div class="ro-field ro-field--full">
+                        <label for="ro-rua">Rua / Avenida</label>
+                        <input class="ro-input" id="ro-rua" type="text" autocomplete="address-line1">
+                    </div>
+                    <div class="ro-field">
+                        <label for="ro-bairro">Bairro</label>
+                        <input class="ro-input" id="ro-bairro" type="text" autocomplete="address-level3">
+                    </div>
+                    <div class="ro-field">
+                        <label for="ro-cidade">Cidade / UF</label>
+                        <input class="ro-input" id="ro-cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Osasco/SP">
+                    </div>
+                </div>
+                <!-- Dica: se a cidade do CEP tem loja da Roma, sugerimos a loja -->
+                <div class="ro-cep-tip ro-field--full" id="ro-cep-tip" hidden></div>
+
                 <div class="ro-field ro-field--full">
                     <label for="ro-obs">Observação <span>(opcional)</span></label>
                     <textarea class="ro-input" id="ro-obs" maxlength="500" placeholder="Conte o que está acontecendo com o carro ou o que precisa."></textarea>
@@ -784,6 +854,1129 @@
 </div>
 
 <!-- =========================================
+     AVALIAÇÕES DO GOOGLE (mesmo bloco da Home, prefixo rpr-)
+     Para atualizar cards ou o número de avaliações, edite aqui
+     do mesmo jeito que na Home (procure "10mil" e "10 mil").
+     ========================================= -->
+<style>
+  /* =========================================
+     BASE E VARIÁVEIS (CSS isolado no bloco)
+     ========================================= */
+  .rpr-reviews-block {
+    --rpr-navy: #0B1D45;
+    --rpr-gold: #FABC05;
+    --rpr-white: #FFFFFF;
+    --rpr-red: #A20005;
+    --rpr-red-hover: #7d0004;
+    --rpr-bg: #f6f7fb;
+    --rpr-text: #3f4656;
+    --rpr-muted: #7a8193;
+
+    font-family: "Poppins", Arial, sans-serif;
+    background: linear-gradient(180deg, #ffffff 0%, var(--rpr-bg) 100%);
+    padding: 70px 5% 80px;
+    color: var(--rpr-text);
+  }
+
+  .rpr-reviews-block *,
+  .rpr-reviews-block *::before,
+  .rpr-reviews-block *::after {
+    box-sizing: border-box;
+  }
+
+  /* =========================================
+     1. TÍTULO H1
+     Nesta página é H2 (o H1 é o título do topo).
+     ========================================= */
+  .rpr-reviews-block .rpr-title {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    color: var(--rpr-navy);
+    font-size: clamp(28px, 4.4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    text-align: center;
+    margin: 0 0 14px;
+    padding: 0;
+  }
+
+  /* Faixinha dourada embaixo do título (destaque) */
+  .rpr-title-bar {
+    width: 90px;
+    height: 5px;
+    background: var(--rpr-gold);
+    border-radius: 3px;
+    margin: 0 auto 50px;
+  }
+
+  /* =========================================
+     2. LINHA PRINCIPAL: SELO + CARROSSEL
+     ========================================= */
+  .rpr-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  /* ---------- Selo Google ---------- */
+  .rpr-badge-box {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .rpr-badge {
+    position: relative;
+    width: 240px;
+    height: 305px;
+    display: flex;
+    justify-content: center;
+    padding-top: 38px;
+    filter: drop-shadow(0 18px 28px rgba(11, 29, 69, 0.16));
+  }
+
+  .rpr-badge-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rpr-badge-info {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .rpr-badge-g {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 10px;
+  }
+
+  .rpr-badge-stars {
+    color: var(--rpr-gold);
+    font-size: 24px;
+    letter-spacing: 3px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .rpr-badge-text {
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: #000000;
+    line-height: 1.2;
+  }
+
+  .rpr-badge-score {
+    font-family: "Montserrat", sans-serif;
+    font-size: 88px;
+    font-weight: 900;
+    color: var(--rpr-gold);
+    line-height: 1;
+    letter-spacing: -3px;
+    margin: 4px 0 2px;
+  }
+
+  /* "+ de 10mil Avaliações" */
+  .rpr-stats {
+    text-align: center;
+    color: var(--rpr-navy);
+    margin-top: 18px;
+  }
+
+  .rpr-stats-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    line-height: 0.85;
+  }
+
+  .rpr-stats-plus {
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+  }
+
+  .rpr-stats-number {
+    font-family: "Montserrat", sans-serif;
+    font-size: 88px;
+    font-weight: 900;
+    letter-spacing: -4px;
+  }
+
+  .rpr-stats-label {
+    display: block;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-top: 6px;
+  }
+
+  /* ---------- Carrossel de cards ---------- */
+  .rpr-carousel {
+    flex: 1;
+    min-width: 0; /* deixa o carrossel encolher dentro do flex sem estourar a tela */
+    position: relative;
+  }
+
+  /* Trilho com rolagem nativa: arrasta com o dedo no celular
+     e "encaixa" cada card (scroll-snap) */
+  .rpr-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 4px 22px; /* espaço para a sombra e o hover não serem cortados */
+  }
+
+  .rpr-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rpr-card {
+    flex: 0 0 280px;
+    height: 350px;
+    scroll-snap-align: start;
+    background: var(--rpr-white);
+    border-radius: 16px;
+    border-top: 4px solid var(--rpr-navy);
+    box-shadow: 0 4px 14px rgba(11, 29, 69, 0.10);
+    padding: 22px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .rpr-card:hover {
+    box-shadow: 0 10px 24px rgba(11, 29, 69, 0.16);
+    transform: translateY(-3px);
+  }
+
+  /* Card aberto pelo "Ler mais" cresce para mostrar o texto todo */
+  .rpr-card.rpr-expanded {
+    height: auto;
+  }
+
+  .rpr-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Bolinha com a inicial do nome (preenchida pelo script) */
+  .rpr-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--rpr-navy);
+    color: var(--rpr-gold);
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .rpr-card-user {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .rpr-card-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--rpr-navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rpr-card-date {
+    font-size: 12px;
+    color: var(--rpr-muted);
+  }
+
+  .rpr-card-g {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .rpr-card-stars {
+    color: var(--rpr-gold);
+    font-size: 16px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .rpr-card-store {
+    align-self: flex-start;
+    background: #eef1f8;
+    color: var(--rpr-navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* Texto limitado a 7 linhas; o resto aparece no "Ler mais" */
+  .rpr-reviews-block .rpr-card-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--rpr-text);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .rpr-reviews-block .rpr-card.rpr-expanded .rpr-card-text {
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+
+  /* Botão "Ler mais" (só aparece se o texto foi cortado) */
+  .rpr-reviews-block .rpr-card-more {
+    display: none;
+    margin-top: auto;
+    align-self: flex-start;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 8px 0 0;
+    color: var(--rpr-red);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .rpr-reviews-block .rpr-card-more.rpr-show {
+    display: inline-block;
+  }
+
+  .rpr-reviews-block .rpr-card-more:hover {
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    color: var(--rpr-red-hover);
+  }
+
+  /* ---------- Setas (unicode, sem Font Awesome) ---------- */
+  .rpr-reviews-block .rpr-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--rpr-white);
+    border: 1.5px solid var(--rpr-navy);
+    color: var(--rpr-navy);
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(11, 29, 69, 0.18);
+    transition: background 0.25s ease, color 0.25s ease;
+    z-index: 5;
+  }
+
+  .rpr-reviews-block .rpr-arrow:hover {
+    background: var(--rpr-navy);
+    color: var(--rpr-white);
+    border-color: var(--rpr-navy);
+  }
+
+  .rpr-prev { left: -22px; }
+  .rpr-next { right: -22px; }
+
+  /* =========================================
+     3. BARRA "EXCELENTE / ESCREVA SUA AVALIAÇÃO"
+     ========================================= */
+  .rpr-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--rpr-white);
+    border: 1px solid #e3e6ee;
+    border-left: 4px solid var(--rpr-navy);
+    border-radius: 12px;
+    padding: 18px 25px;
+    max-width: 1200px;
+    margin: 36px auto 0;
+    box-shadow: 0 2px 10px rgba(11, 29, 69, 0.08);
+  }
+
+  .rpr-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .rpr-bar-g {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .rpr-bar-left strong {
+    font-weight: 700;
+    color: var(--rpr-navy);
+  }
+
+  .rpr-bar-stars {
+    color: var(--rpr-gold);
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .rpr-bar-left small {
+    color: #555555;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .rpr-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .rpr-reviews-block .rpr-btn {
+    background: var(--rpr-red);
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--rpr-white);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.25s ease, transform 0.15s ease;
+  }
+
+  .rpr-reviews-block .rpr-btn:hover {
+    background: var(--rpr-red-hover);
+    color: var(--rpr-white);
+    border: none;
+    transform: translateY(-1px);
+  }
+
+  .rpr-chevron {
+    font-size: 11px;
+    transition: transform 0.2s ease;
+  }
+
+  .rpr-dropdown.rpr-open .rpr-chevron {
+    transform: rotate(180deg);
+  }
+
+  .rpr-reviews-block .rpr-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--rpr-white);
+    border: 1px solid #e3e6ee;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(11, 29, 69, 0.18);
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    min-width: 220px;
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 20;
+    display: none;
+  }
+
+  .rpr-dropdown.rpr-open .rpr-menu {
+    display: block;
+  }
+
+  .rpr-reviews-block .rpr-menu li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .rpr-reviews-block .rpr-menu li a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: var(--rpr-navy);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.15s ease;
+  }
+
+  .rpr-reviews-block .rpr-menu li a:hover {
+    background: #f2f4fa;
+  }
+
+  /* =========================================
+     RESPONSIVIDADE
+     ========================================= */
+
+  /* Tablet: selo em cima, carrossel embaixo */
+  @media (max-width: 1024px) {
+    .rpr-main {
+      flex-direction: column;
+      gap: 36px;
+    }
+    .rpr-carousel {
+      width: 100%;
+    }
+    .rpr-prev { left: -10px; }
+    .rpr-next { right: -10px; }
+  }
+
+  /* Celular */
+  @media (max-width: 768px) {
+    .rpr-reviews-block {
+      padding: 50px 16px 60px;
+    }
+    .rpr-title-bar {
+      margin-bottom: 36px;
+    }
+
+    .rpr-badge { width: 200px; height: 255px; padding-top: 30px; }
+    .rpr-badge-g { width: 32px; height: 32px; margin-bottom: 8px; }
+    .rpr-badge-stars { font-size: 20px; margin-bottom: 10px; }
+    .rpr-badge-text { font-size: 16px; }
+    .rpr-badge-score { font-size: 72px; }
+
+    .rpr-stats-plus { font-size: 24px; }
+    .rpr-stats-number { font-size: 70px; letter-spacing: -3px; }
+    .rpr-stats-label { font-size: 22px; }
+
+    .rpr-card { flex: 0 0 82%; height: 340px; }
+
+    .rpr-reviews-block .rpr-arrow { width: 38px; height: 38px; font-size: 16px; }
+    .rpr-prev { left: -6px; }
+    .rpr-next { right: -6px; }
+
+    .rpr-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px 18px;
+    }
+    .rpr-reviews-block .rpr-menu {
+      right: auto;
+      left: 0;
+    }
+  }
+
+  /* Celulares pequenos */
+  @media (max-width: 420px) {
+    .rpr-badge { width: 180px; height: 230px; padding-top: 26px; }
+    .rpr-badge-score { font-size: 64px; }
+    .rpr-stats-number { font-size: 60px; }
+    .rpr-card { flex: 0 0 88%; }
+  }
+
+  /* Acessibilidade: quem prefere menos movimento não tem rolagem animada */
+  @media (prefers-reduced-motion: reduce) {
+    .rpr-track { scroll-behavior: auto; }
+    .rpr-card, .rpr-card:hover { transition: none; transform: none; }
+  }
+</style>
+
+<!-- =========================================
+     AJUSTES DE TAMANHO DAS AVALIAÇÕES (só nesta página)
+     O CSS original acima fica igual ao da Home. Aqui só
+     sobrescrevemos medidas. Todo seletor começa com
+     ".ro-wrap .rpr-reviews-block" (3 classes) para ganhar das
+     regras originais sem precisar de !important.
+     ========================================= -->
+<style>
+    /* Medidas em variáveis: mude aqui e vale para o bloco todo */
+    .ro-wrap .rpr-reviews-block {
+        --rv-card-w: 280px;   /* largura do card */
+        --rv-card-h: 285px;   /* altura fixa do card */
+        padding: 56px 5% 60px;
+    }
+    .ro-wrap .rpr-reviews-block .rpr-title { font-size: clamp(24px, 3vw, 36px); }
+    .ro-wrap .rpr-reviews-block .rpr-title-bar { margin-bottom: 36px; }
+    .ro-wrap .rpr-reviews-block .rpr-main { gap: 36px; }
+
+    /* ---- Selo menor (mesmo desenho, ~80% do tamanho) ---- */
+    .ro-wrap .rpr-reviews-block .rpr-badge { width: 190px; height: 242px; padding-top: 30px; }
+    .ro-wrap .rpr-reviews-block .rpr-badge-g { width: 30px; height: 30px; margin-bottom: 8px; }
+    .ro-wrap .rpr-reviews-block .rpr-badge-stars { font-size: 19px; margin-bottom: 9px; }
+    .ro-wrap .rpr-reviews-block .rpr-badge-text { font-size: 16px; }
+    .ro-wrap .rpr-reviews-block .rpr-badge-score { font-size: 68px; }
+    .ro-wrap .rpr-reviews-block .rpr-stats { margin-top: 12px; }
+    .ro-wrap .rpr-reviews-block .rpr-stats-plus { font-size: 22px; }
+    .ro-wrap .rpr-reviews-block .rpr-stats-number { font-size: 62px; letter-spacing: -3px; }
+    .ro-wrap .rpr-reviews-block .rpr-stats-label { font-size: 20px; margin-top: 4px; }
+
+    /* ---- Cards mais baixos, todos com a mesma altura ---- */
+    .ro-wrap .rpr-reviews-block .rpr-card {
+        flex: 0 0 var(--rv-card-w);
+        height: var(--rv-card-h);
+        padding: 18px 18px 14px;
+    }
+    .ro-wrap .rpr-reviews-block .rpr-card-text { font-size: 13.5px; line-height: 1.5; -webkit-line-clamp: 5; }
+    /* "Ler mais": o card NÃO cresce (não empurra a página);
+       o texto ganha rolagem dentro do próprio card */
+    .ro-wrap .rpr-reviews-block .rpr-card.rpr-expanded { height: var(--rv-card-h); }
+    .ro-wrap .rpr-reviews-block .rpr-card.rpr-expanded .rpr-card-text {
+        flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin;
+    }
+    .ro-wrap .rpr-reviews-block .rpr-track { padding: 10px 4px 16px; }
+    .ro-wrap .rpr-reviews-block .rpr-bar { margin-top: 24px; padding: 14px 22px; }
+
+    /* ---- Tablet e notebook pequeno (até 1024px): selo ao lado, não em cima ---- */
+    @media (max-width: 1024px) and (min-width: 900px) {
+        .ro-wrap .rpr-reviews-block .rpr-main { flex-direction: row; gap: 28px; }
+        .ro-wrap .rpr-reviews-block .rpr-prev { left: -14px; }
+        .ro-wrap .rpr-reviews-block .rpr-next { right: -14px; }
+    }
+
+    /* ---- Tablet em pé e celular: selo vira uma faixa horizontal compacta ---- */
+    @media (max-width: 899px) {
+        .ro-wrap .rpr-reviews-block .rpr-main { flex-direction: column; gap: 20px; }
+        .ro-wrap .rpr-reviews-block .rpr-badge-box { flex-direction: row; align-items: center; justify-content: center; gap: 18px; }
+        .ro-wrap .rpr-reviews-block .rpr-badge { width: 124px; height: 158px; padding-top: 18px; filter: drop-shadow(0 10px 16px rgba(11,29,69,0.14)); }
+        .ro-wrap .rpr-reviews-block .rpr-badge-g { width: 22px; height: 22px; margin-bottom: 5px; }
+        .ro-wrap .rpr-reviews-block .rpr-badge-stars { font-size: 13px; letter-spacing: 2px; margin-bottom: 6px; }
+        .ro-wrap .rpr-reviews-block .rpr-badge-text { font-size: 12px; }
+        .ro-wrap .rpr-reviews-block .rpr-badge-score { font-size: 44px; letter-spacing: -2px; margin: 2px 0 1px; }
+        .ro-wrap .rpr-reviews-block .rpr-stats { margin-top: 0; text-align: left; }
+        .ro-wrap .rpr-reviews-block .rpr-stats-top { justify-content: flex-start; gap: 6px; }
+        .ro-wrap .rpr-reviews-block .rpr-stats-plus { font-size: 17px; }
+        .ro-wrap .rpr-reviews-block .rpr-stats-number { font-size: 46px; letter-spacing: -2px; }
+        .ro-wrap .rpr-reviews-block .rpr-stats-label { font-size: 17px; }
+        /* No tablet: 2 cards lado a lado */
+        .ro-wrap .rpr-reviews-block .rpr-card { flex: 0 0 300px; }
+    }
+
+    @media (max-width: 640px) {
+        .ro-wrap .rpr-reviews-block { --rv-card-h: 236px; padding: 32px 14px 34px; }
+        .ro-wrap .rpr-reviews-block .rpr-title { font-size: 22px; }
+        .ro-wrap .rpr-reviews-block .rpr-card-text { -webkit-line-clamp: 4; }
+        .ro-wrap .rpr-reviews-block .rpr-title-bar { width: 70px; height: 4px; margin-bottom: 22px; }
+        .ro-wrap .rpr-reviews-block .rpr-main { gap: 16px; }
+        /* Card ocupa quase a tela e o próximo "espia" na borda */
+        .ro-wrap .rpr-reviews-block .rpr-card { flex: 0 0 86%; padding: 16px 16px 12px; }
+        .ro-wrap .rpr-reviews-block .rpr-card-top { gap: 10px; margin-bottom: 10px; }
+        .ro-wrap .rpr-reviews-block .rpr-avatar { width: 36px; height: 36px; font-size: 16px; }
+        .ro-wrap .rpr-reviews-block .rpr-card-stars { font-size: 14px; margin-bottom: 8px; }
+        .ro-wrap .rpr-reviews-block .rpr-card-store { margin-bottom: 8px; }
+        .ro-wrap .rpr-reviews-block .rpr-track { padding: 6px 2px 12px; gap: 12px; }
+        /* Setas escondidas no celular: elas cobriam o texto do card.
+           O próximo card "espiando" na borda mostra que dá para arrastar,
+           e o carrossel continua passando sozinho a cada 6s. */
+        .ro-wrap .rpr-reviews-block .rpr-arrow { display: none; }
+        /* Barra de baixo: uma linha de nota + botão largo */
+        .ro-wrap .rpr-reviews-block .rpr-bar { margin-top: 14px; padding: 12px 14px; gap: 10px; flex-direction: column; align-items: stretch; }
+        /* "Excelente 4.8" repete o selo logo acima: no celular fica só o botão */
+        .ro-wrap .rpr-reviews-block .rpr-bar-left { display: none; }
+        .ro-wrap .rpr-reviews-block .rpr-bar { border-left-width: 1px; background: transparent; box-shadow: none; border: 0; padding: 0; }
+        .ro-wrap .rpr-reviews-block .rpr-dropdown { display: block; }
+        .ro-wrap .rpr-reviews-block .rpr-btn { width: 100%; justify-content: center; padding: 11px 16px; }
+        .ro-wrap .rpr-reviews-block .rpr-menu { left: 0; right: 0; min-width: 0; }
+    }
+
+    /* Celulares bem pequenos (320 a 360px) */
+    @media (max-width: 360px) {
+        .ro-wrap .rpr-reviews-block .rpr-title { font-size: 20px; }
+        .ro-wrap .rpr-reviews-block .rpr-badge { width: 108px; height: 140px; padding-top: 15px; }
+        .ro-wrap .rpr-reviews-block .rpr-badge-score { font-size: 38px; }
+        .ro-wrap .rpr-reviews-block .rpr-stats-number { font-size: 38px; }
+        .ro-wrap .rpr-reviews-block .rpr-stats-plus, .ro-wrap .rpr-reviews-block .rpr-stats-label { font-size: 15px; }
+        .ro-wrap .rpr-reviews-block .rpr-bar-left .rpr-bar-g { display: none; }
+    }
+</style>
+
+<div class="rpr-reviews-block">
+
+  <!-- Ícone "G" do Google desenhado UMA vez e reaproveitado com <use href="#rpr-g">
+       (antes o SVG inteiro era repetido 2x em cada card) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="rpr-g" viewBox="0 0 48 48">
+      <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+      <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+      <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+      <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+    </symbol>
+  </svg>
+
+  <!-- 1. TÍTULO -->
+  <h2 class="rpr-title">O que nossos clientes dizem</h2>
+  <div class="rpr-title-bar"></div>
+
+  <!-- 2. SELO + CARROSSEL -->
+  <div class="rpr-main">
+
+    <!-- Selo Google (mesmo formato e cores do original) -->
+    <div class="rpr-badge-box">
+      <div class="rpr-badge">
+        <svg class="rpr-badge-bg" viewBox="0 0 220 280" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 16C0 7.16344 7.16344 0 16 0H204C212.837 0 220 7.16344 220 16V240L110 280L0 240V16Z" fill="white"/>
+          <path d="M8 16C8 11.5817 11.5817 8 16 8H204C208.418 8 212 11.5817 212 16V236L110 273L8 236V16Z" stroke="#E8E8E8" stroke-width="4"/>
+        </svg>
+        <div class="rpr-badge-info">
+          <svg class="rpr-badge-g" aria-hidden="true"><use href="#rpr-g"/></svg>
+          <div class="rpr-badge-stars" aria-hidden="true">★★★★★</div>
+          <div class="rpr-badge-text">Somos nota</div>
+          <div class="rpr-badge-score">4.8</div>
+          <div class="rpr-badge-text">no Google</div>
+        </div>
+      </div>
+
+      <!-- NÚMERO DE AVALIAÇÕES (1 de 2) -->
+      <div class="rpr-stats">
+        <div class="rpr-stats-top">
+          <span class="rpr-stats-plus">+ de</span>
+          <span class="rpr-stats-number">10mil</span>
+        </div>
+        <span class="rpr-stats-label">Avaliações</span>
+      </div>
+    </div>
+
+    <!-- Carrossel de avaliações
+         PARA ADICIONAR UM CARD: copie um bloco <div class="rpr-card">...</div>,
+         troque nome, data, loja (opcional) e texto. A inicial do avatar é automática. -->
+    <div class="rpr-carousel">
+      <button type="button" class="rpr-arrow rpr-prev" aria-label="Avaliação anterior">❮</button>
+
+      <div class="rpr-track">
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Lética Marques</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Márcio foi muito solícito e gentil! Tirou todas as dúvidas que eu tinha. O atendimento foi rápido e já uma salinha pra esperar com banheiro, café e água."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Ivan De Menis</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Efetue a montagem, balanceamento e alinhamento dos pneus do meu Fusca de coleção… fui muito bem atendido pelo Silas e pelo montador Luan que foi super cuidadoso e caprichoso no serviço!"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Rayon Lopes</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Mecânicos de excelência. Uma gerente fenomenal e que sabe oque faz, creio que a Roma valorize seus colaboradores. Pois eles praticam a excelência."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Cleber Lira</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Acabei de trocar dois pneus do meu carro e o atendimento foi excelente. Ainda ganhei a cristalização dos vidros! Muito obrigado a toda a equipe — desde o atendimento inicial por telefone e WhatsApp até o atendimento presencial. Os mecânicos foram muito educados e prestativos."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">João Paulo</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Atendimento excelente na Roma Pneus da Lapa! O gerente Hélio foi muito atencioso, educado e prestativo. Resolveu tudo com agilidade e transparência, mostrando total conhecimento e profissionalismo. Ambiente organizado e equipe muito simpática. Recomendo de olhos fechados — virei cliente fiel!"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Ivan</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Serviço rápido e bem-feito, sem enrolação ou tentarem empurrar outros serviços."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Gil</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Ótimo atendimento, sem enganação, fazem apenas o que precisa ser feito. Recomendo!!"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Sueli dos Santos</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Atendimento excelente. Parabéns a loja e a todos os envolvidos pelo trabalho. Super indico."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Costa</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Muito bom, sou cliente há 30 anos do Roma Pneus, estou satisfeito com a equipe de Osasco."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Diego Nogueira</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Atendimento muito bom, pessoal super educado e capacitado. Voltarei mais vezes com certeza."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Juliano Braga</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Excelente atendimento e execução dos serviços, troca do par de pneus originais da 330e. Local mais barato que a própria internet já com serviços inclusos."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Fabio</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Fui ontem e instalaram meus pneus, trabalho ótimo e a rapaziada gente boa. Estão de parabéns pelo trabalho. Agora também vou trocar o óleo do meu carro neste lugar quando precisar."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Luiz Benetti</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Atendimento excelente, desda recepção até a gerência, muitos atenciosos, evei meu carro pra trocar os pneus e outros serviços sai de lá muito satisfeito, super indico."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Abner Carvalho</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Agradeço pelo atendimento, funcionários com atendimento excelente, recomendo a loja! Meu carro ficou muito bom!!! Loja nota 10"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Caio Aranha</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"E melhor experiência possivel! Profissionais qualificados, preço justo, rápido atendimento, sem palavras! Indico totalmente, pode ir sem erro! Agradecimento especial aos gerente Anderson e Daniele. Aferino e Rodrigo pelo otimo travalho realizado! Rome Pneus sem dúvidas a melhor!"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Aragão</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Gostaria de agradecer de coração o excelente atendimento dos profissionais, Eduarda, Júnior e Nathan da Roma pneus de Osasco, desejo a todos um excelente final de ano pra vocês e famílias."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Arquiteto Wellington Azevedo</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Atendimento muito bom, colaboradores prestativos no atendimento, local limpo e prestadores educados."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Sara Galaxe</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Realizei o serviço de alinhamento e balanceamento que foi bem executado. Preço justo, cordialidade da Ellen pelo whatsapp e pelo Marcos. A sugestão é deixar mais claro o horário de entrega para o cliente, no mais agradeço o serviço que foi feito rapidamente avisando dos passos."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Lilian Goulart</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Excelente! Edneia e Fernando me atenderam muito bem!! Local limpo e muito organizado!! Recomendo!!"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Visconde</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Quero deixar aqui meu agradecimento pelo excelente atendimento na Roma Pneus, unidade que trabalha com a Goodyear. Levei meu Citroën C3 para realizar alguns serviços, incluindo a troca dos pneus, substituição da bandeja, alinhamento, balanceamento e também a troca dos amortecedores traseiros. Fui muito bem atendido do início ao fim, com um serviço transparente, profissional e de muita qualidade."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Caetano Goulart</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Excelente atendimento, já é a quarta vez que venho à loja e sempre fui muito bem atendido. Dessa vez pela Maiara no atendimento e o Wilton que prestou um excelente serviço com muita boa vontade de ajudar, estou realmente agradecido por toda atenção de toda a equipe, desde o atendimento pela central no WhatsApp."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Walkirio Cesar Neto</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <p class="rpr-card-text">"Ótimo atendimento e serviço prestado. Havia pago pelo alinhamento, porém, ao verificarem que o veículo já estava alinhado, o serviço não precisou ser realizado e o valor foi devolvido pelo estabelecimento. Honestidade 100%! Recomendo pelo profissionalismo, transparência e respeito com o cliente."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Gabriela Pucineli</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Santana de Parnaíba</span>
+          <p class="rpr-card-text">"Fui muito bem atendida, profissionais bons e atenciosos, voltarei mais vezes e recomendo"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Andre Alves</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: São Miguel Paulista</span>
+          <p class="rpr-card-text">"Ótimo, atendimento Marcelo e os meninos bem atenciosos indico, e recomendo. Parabéns pelo serviço."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Rogerio Franquelin Simões</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: São Caetano do Sul</span>
+          <p class="rpr-card-text">"Pessoal maravilhoso. Atendimento do Victor foi impecável. Nota 1.000 para todos da ROMA."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Ricardo Barbosa</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Santana de Parnaíba</span>
+          <p class="rpr-card-text">"Atendimento bom. Trabalho excelente. Rapidez. A mecânica Monique nota 10. E a vendedora Aline nota 10000."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Marcos Gomes</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Itaquaquecetuba</span>
+          <p class="rpr-card-text">"Ótimo serviço! Equipe nota 10. Loja com pessoas honestas!"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">sidnei rodrigues</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Osasco</span>
+          <p class="rpr-card-text">"Sempre muito bem atendido serviço excelente"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Adriano Soares</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Santana</span>
+          <p class="rpr-card-text">"Como sempre o Hélio faz a diferença. Sabe analisar um pneu como ninguém, atendimento 10."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Marisa Damas</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Itaquaquecetuba</span>
+          <p class="rpr-card-text">"Excelente atendimento com a recepção da Gabriela e excelente execução de serviço com o Patrick... explicam todos os procedimentos de forma real e com qualidade."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Isabel Mola</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Vila Mariana</span>
+          <p class="rpr-card-text">"Fui muito bem atendida desde o início no WhatsApp e na loja. Trabalho correto com atendimento gentil e rápido."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Emerson Monteiro</strong><span class="rpr-card-date">Há 2 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Morumbi</span>
+          <p class="rpr-card-text">"Ótimo atendimento (gerente e funcionários), preço adequado, oficina limpa e organizada, disponibilidade de produtos."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">Laércio Caires</strong><span class="rpr-card-date">Há 3 semanas</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Osasco</span>
+          <p class="rpr-card-text">"Espaço excelente, ótima localização, equipe atenciosa. O veículo ficou pronto rapidamente e com trabalho excelente. Obrigado!!!!"</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+        <div class="rpr-card">
+          <div class="rpr-card-top"><span class="rpr-avatar"></span><div class="rpr-card-user"><strong class="rpr-card-name">João Braz</strong><span class="rpr-card-date">Há 1 semana</span></div><svg class="rpr-card-g" aria-hidden="true"><use href="#rpr-g"/></svg></div>
+          <div class="rpr-card-stars" aria-label="Nota 5 de 5">★★★★★</div>
+          <span class="rpr-card-store">Loja: Guarulhos</span>
+          <p class="rpr-card-text">"A Daniel é ótima representante da empresa, o senhor que faz o serviço da troca de pneus, uma atenção perfeita. Eu recomendo para você que precisa trocar pneus."</p>
+          <button type="button" class="rpr-card-more" aria-expanded="false">Ler mais</button>
+        </div>
+
+      </div>
+
+      <button type="button" class="rpr-arrow rpr-next" aria-label="Próxima avaliação">❯</button>
+    </div>
+  </div>
+
+  <!-- 3. BARRA DE NOTA + ESCREVA SUA AVALIAÇÃO -->
+  <div class="rpr-bar">
+    <div class="rpr-bar-left">
+      <svg class="rpr-bar-g" aria-hidden="true"><use href="#rpr-g"/></svg>
+      <strong>Excelente</strong>
+      <span class="rpr-bar-stars" aria-label="Nota 4.8 de 5">★★★★★</span>
+      <!-- NÚMERO DE AVALIAÇÕES (2 de 2) -->
+      <small>4.8 | Mais de 10 mil avaliações</small>
+    </div>
+
+    <div class="rpr-dropdown" data-rpr-dropdown>
+      <button type="button" class="rpr-btn" data-rpr-dropdown-toggle aria-haspopup="true" aria-expanded="false">
+        Escreva sua avaliação <span class="rpr-chevron">▼</span>
+      </button>
+      <ul class="rpr-menu" role="menu">
+        <li role="menuitem"><a href="https://www.google.com/maps/place/ROMA+Pneus+Aruj%C3%A1+Revendedor+Oficial+Goodyear/@-23.3953112,-46.3239525,17z/data=!3m1!4b1!4m6!3m5!1s0x94bbe1567811b989:0x1e34285bd6589231!8m2!3d-23.3953112!4d-46.3239525!16s%2Fg%2F11bw46jvx5" target="_blank" rel="noopener noreferrer">Arujá</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps?ll=-23.582548,-46.637271&amp;z=16&amp;t=m&amp;hl=pt-BR&amp;q=Av.+Eliseu+de+Almeida,+3000+-+Butant%C3%A3,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener noreferrer">Butantã</a></li>
+        <!-- PENDENTE: link provisório (busca no Maps). Trocar pelo link oficial da loja Fazendinha / Santana de Parnaíba -->
+        <li role="menuitem"><a href="https://www.google.com/maps/search/?api=1&amp;query=Roma+Pneus+Santana+de+Parna%C3%ADba+Fazendinha" target="_blank" rel="noopener noreferrer">Fazendinha</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/place/Roma+Pneus+-+Guarulhos+Revendedor+Oficial+Goodyear/@-23.463606,-46.5292359,17z/data=!3m1!4b1!4m6!3m5!1s0x94cef55ab6a27a93:0x712317162023e69e!8m2!3d-23.463606!4d-46.526661!16s%2Fg%2F1q2w8bfhw" target="_blank" rel="noopener noreferrer">Guarulhos</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/search/?api=1&amp;query=roma+pneus+itaquaquecetuba" target="_blank" rel="noopener noreferrer">Itaquaquecetuba</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/place/Roma+Pneus+-+Lapa+Revendedor+Oficial+Goodyear/@-23.5217518,-46.7001469,16z/data=!3m2!4b1!5s0x94cef86fce22ce4d:0x8546cf3416ca444c!4m6!3m5!1s0x94cef86fd031e2a7:0x121bd6f771a2473f!8m2!3d-23.5217567!4d-46.697572!16s%2Fg%2F11bzwq8zlk" target="_blank" rel="noopener noreferrer">Lapa</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/place/Roma+Pneus+-+Morumbi+Revendedor+Oficial+Goodyear/@-23.6206545,-46.6948962,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce50d0e62c4b1d:0x70256bfa9de0f39e!8m2!3d-23.6206594!4d-46.6923213!16s%2Fg%2F1ptxz3m5g" target="_blank" rel="noopener noreferrer">Morumbi</a></li>
+        <li role="menuitem"><a href="https://maps.app.goo.gl/PytbFBLCg5b7zVfJ7" target="_blank" rel="noopener noreferrer">Osasco</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/place/Roma+Pneus+-+Patriarca+Revendedor+Oficial+Goodyear/@-23.5338255,-46.5029309,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce60b6ebecc261:0xd8d1f829a05b57bc!8m2!3d-23.5338304!4d-46.500356!16s%2Fg%2F1tj1nnft" target="_blank" rel="noopener noreferrer">Patriarca</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/place/Roma+Pneus+-+Santana+Revendedor+Oficial+Goodyear/@-23.5056904,-46.6277137,17z/data=!3m1!4b1!4m6!3m5!1s0x94cef629c9fff159:0xd0971be7c25edfa1!8m2!3d-23.5056953!4d-46.6251388!16s%2Fg%2F1v1smccf" target="_blank" rel="noopener noreferrer">Santana</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/place/Roma+Pneus/@-23.6150075,-46.5782422,17z/data=!3m2!4b1!5s0x94ce5c92eeccddb3:0x7c01678f69bbb39f!4m6!3m5!1s0x94ce5c92eebf9e5d:0x9c8c4acfe8d21b29!8m2!3d-23.6150124!4d-46.5756673!16s%2Fg%2F11bwgzvlb8" target="_blank" rel="noopener noreferrer">São Caetano</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/place/Roma+Pneus+-+S%C3%A3o+Miguel+Paulista+Revendedor+Oficial+Goodyear/@-23.4940545,-46.4262618,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce639732d80bc9:0x60318ac89c4506e2!8m2!3d-23.4940594!4d-46.4236869!16s%2Fg%2F1tdymbjp" target="_blank" rel="noopener noreferrer">São Miguel Tito</a></li>
+        <li role="menuitem"><a href="https://www.google.com/maps/place/Roma+Pneus+-+Vila+Mariana+Revendedor+Oficial+Goodyear/@-23.5825429,-46.639846,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce5986a7f13c7d:0x30d13a0282cf9963!8m2!3d-23.5825478!4d-46.6372711!16s%2Fg%2F1ptx1t7h_" target="_blank" rel="noopener noreferrer">Vila Mariana</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    // IIFE + busca por classe: nada vaza para o resto da Home
+    // e não colide com o carrossel dos Diferenciais.
+    document.querySelectorAll('.rpr-reviews-block').forEach(function (block) {
+      var track = block.querySelector('.rpr-track');
+      var carousel = block.querySelector('.rpr-carousel');
+      var btnPrev = block.querySelector('.rpr-prev');
+      var btnNext = block.querySelector('.rpr-next');
+      if (!track) return;
+      var cards = track.querySelectorAll('.rpr-card');
+      if (!cards.length) return;
+
+      // 1) Avatar com a inicial do nome + botão "Ler mais"
+      cards.forEach(function (card) {
+        var avatar = card.querySelector('.rpr-avatar');
+        var name = card.querySelector('.rpr-card-name');
+        if (avatar && name && !avatar.textContent.trim()) {
+          avatar.textContent = name.textContent.trim().charAt(0);
+        }
+
+        var more = card.querySelector('.rpr-card-more');
+        if (more) {
+          more.addEventListener('click', function () {
+            var open = card.classList.toggle('rpr-expanded');
+            more.textContent = open ? 'Ler menos' : 'Ler mais';
+            more.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+      });
+
+      // Mostra o "Ler mais" só nos cards cujo texto passou de 7 linhas
+      function checkOverflow() {
+        cards.forEach(function (card) {
+          if (card.classList.contains('rpr-expanded')) return;
+          var text = card.querySelector('.rpr-card-text');
+          var more = card.querySelector('.rpr-card-more');
+          if (!text || !more) return;
+          more.classList.toggle('rpr-show', text.scrollHeight > text.clientHeight + 2);
+        });
+      }
+
+      // 2) Navegação: passo = largura real do card + gap (funciona em qualquer tela)
+      function step() {
+        var style = window.getComputedStyle(track);
+        var gap = parseFloat(style.columnGap || style.gap) || 20;
+        return cards[0].offsetWidth + gap;
+      }
+      function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 5; }
+
+      function goNext() {
+        if (atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });          // volta ao início
+        else track.scrollBy({ left: step(), behavior: 'smooth' });
+      }
+      function goPrev() {
+        if (track.scrollLeft <= 5) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); // vai ao fim
+        else track.scrollBy({ left: -step(), behavior: 'smooth' });
+      }
+
+      // 3) Autoplay a cada 6s; pausa com mouse, dedo ou teclado em cima
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer = null;
+      function stop() { clearInterval(timer); timer = null; }
+      function start() { if (reduceMotion) return; stop(); timer = setInterval(goNext, 6000); }
+
+      if (btnNext) btnNext.addEventListener('click', function () { goNext(); start(); });
+      if (btnPrev) btnPrev.addEventListener('click', function () { goPrev(); start(); });
+
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', start);
+      carousel.addEventListener('touchstart', stop, { passive: true });
+      carousel.addEventListener('touchend', start);
+      carousel.addEventListener('focusin', stop);
+      carousel.addEventListener('focusout', start);
+
+      checkOverflow();
+      window.addEventListener('load', checkOverflow); // refaz depois que as fontes carregam
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(checkOverflow, 150);
+      });
+
+      start();
+    });
+
+    // 4) Menu suspenso "Escreva sua avaliação" (uma das 13 lojas)
+    document.querySelectorAll('[data-rpr-dropdown]').forEach(function (dropdown) {
+      var toggle = dropdown.querySelector('[data-rpr-dropdown-toggle]');
+      if (!toggle) return;
+
+      function closeMenu() { dropdown.classList.remove('rpr-open'); toggle.setAttribute('aria-expanded', 'false'); }
+      function openMenu() { dropdown.classList.add('rpr-open'); toggle.setAttribute('aria-expanded', 'true'); }
+
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        dropdown.classList.contains('rpr-open') ? closeMenu() : openMenu();
+      });
+      document.addEventListener('click', function (e) { if (!dropdown.contains(e.target)) closeMenu(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    });
+  })();
+</script>
+
+<!-- =========================================
      POR QUE A ROMA: segurança, transparência, atendimento
      Termina com o botão que leva direto ao atendente.
      ========================================= -->
@@ -792,7 +1985,7 @@
         <div class="ro-trust-title">
             <span class="ro-trust-tag">Por que a Roma</span>
             <h2>Seu carro em <em>boas mãos</em></h2>
-            <p>Mais de 50 anos cuidando de quem roda por São Paulo, com o mesmo cuidado em cada atendimento.</p>
+            <p>Há mais de 65 anos cuidando de quem roda por São Paulo, com o mesmo cuidado em cada atendimento.</p>
         </div>
 
         <div class="ro-trust-grid">
@@ -814,18 +2007,12 @@
             <div class="ro-trust-card">
                 <div class="ro-trust-ico"><svg aria-hidden="true"><use href="#ro-i-medalha"></use></svg></div>
                 <h3>Tradição</h3>
-                <p>Desde 1973 no mercado, com 13 lojas na Grande São Paulo sempre perto do seu caminho.</p>
+                <p>Desde 1959 no mercado, com 13 lojas na Grande São Paulo sempre perto do seu caminho.</p>
             </div>
         </div>
 
+        <!-- Faixa final: só o atalho para o atendente (a nota do Google já está no bloco de avaliações acima) -->
         <div class="ro-trust-bar">
-            <div class="ro-trust-rating">
-                <span class="ro-trust-score">4,8</span>
-                <div>
-                    <div class="ro-stars" aria-label="Nota 4,8 de 5"><svg aria-hidden="true"><use href="#ro-i-estrela"></use></svg><svg aria-hidden="true"><use href="#ro-i-estrela"></use></svg><svg aria-hidden="true"><use href="#ro-i-estrela"></use></svg><svg aria-hidden="true"><use href="#ro-i-estrela"></use></svg><svg aria-hidden="true"><use href="#ro-i-estrela"></use></svg></div>
-                    <small>Mais de 10 mil avaliações no Google</small>
-                </div>
-            </div>
             <div class="ro-trust-cta">
                 <p>Ficou com alguma dúvida? Fale direto com um atendente.</p>
                 <a class="ro-trust-btn" href="https://api.whatsapp.com/send?l=pt_br&amp;phone=5511950552213&amp;text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20de%20or%C3%A7amento%20e%20quero%20falar%20com%20um%20atendente." target="_blank" rel="noopener">
@@ -835,6 +2022,9 @@
         </div>
     </div>
 </section>
+
+
+
 
 </div>
 
@@ -953,6 +2143,11 @@
         { nome: 'Vila Mariana',        cidade: 'São Paulo',           endereco: 'Rua Vergueiro, 2375',                   foto: M + 'Vila_Mariana.webp' }
     ];
     var LOJA_INDICACAO = 'Não sei qual escolher (indicar a mais próxima)';
+
+    // Busca de CEP: ViaCEP (gratuito, sem cadastro). Se falhar, tenta a BrasilAPI.
+    // {cep} é trocado pelos 8 números digitados.
+    var API_CEP = 'https://viacep.com.br/ws/{cep}/json/';
+    var API_CEP_RESERVA = 'https://brasilapi.com.br/api/cep/v1/{cep}';
 
     var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
     var DIAS_SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
@@ -1155,7 +2350,7 @@
         html +=
             '<button type="button" class="ro-store ro-store--any" role="radio" aria-checked="false" data-loja="' + LOJA_INDICACAO + '" data-busca="">' +
                 '<span class="ro-store-ph">' + icone('pin') + '</span>' +
-                '<span><strong>Não sei qual escolher</strong><small>Nosso vendedor indica a loja mais perto de você</small></span>' +
+                '<span><strong>Não sei qual escolher</strong><small>Informe seu CEP na etapa 5 e o vendedor indica a loja mais perto de você</small></span>' +
             '</button>';
 
         var box = $('#ro-stores');
@@ -1376,7 +2571,14 @@
             placa.value = placa.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
         });
 
-        var ids = ['ro-nome', 'ro-tel', 'ro-email', 'ro-placa', 'ro-veiculo', 'ro-obs', 'ro-medida'];
+        // Ano: só números, no máximo 4
+        var ano = $('#ro-ano');
+        ano.addEventListener('input', function () { ano.value = soDigitos(ano.value).slice(0, 4); });
+
+        ligarCep();
+
+        var ids = ['ro-nome', 'ro-tel', 'ro-email', 'ro-placa', 'ro-modelo', 'ro-ano', 'ro-obs', 'ro-medida',
+                   'ro-cep', 'ro-numero', 'ro-rua', 'ro-bairro', 'ro-cidade'];
         for (var i = 0; i < ids.length; i++) {
             $('#' + ids[i]).addEventListener('input', function () {
                 this.classList.remove('is-invalid');
@@ -1385,11 +2587,149 @@
         }
     }
 
+    /* =====================================================
+       CEP: busca o endereço sozinho
+       ===================================================== */
+    var ANO_ATUAL = new Date().getFullYear();
+    var ultimoCepBuscado = '';
+
+    function anoOk() {
+        var a = parseInt(valor('ro-ano'), 10);
+        return a >= 1950 && a <= ANO_ATUAL + 1;
+    }
+
+    // O CEP só é obrigatório quando o cliente pediu para o vendedor indicar a loja
+    function cepObrigatorio() { return estado.loja === LOJA_INDICACAO; }
+    function cepOk() {
+        var d = soDigitos(valor('ro-cep'));
+        return cepObrigatorio() ? d.length === 8 : (d.length === 0 || d.length === 8);
+    }
+
+    function mostrarEndereco() {
+        $('#ro-addr').hidden = false;
+        $('#ro-sem-cep').hidden = true; // o atalho "não sei meu CEP" não é mais necessário
+    }
+
+    function statusCep(texto, tipo) {
+        var el = $('#ro-cep-status');
+        el.textContent = texto;
+        el.className = 'ro-cep-status' + (tipo ? ' is-' + tipo : '');
+    }
+
+    // fetch com tempo limite: se a API demorar mais que 6s, desiste e segue o plano B
+    function buscarJson(url) {
+        var controle = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (controle) controle.abort(); }, 6000);
+        return fetch(url, controle ? { signal: controle.signal } : undefined)
+            .then(function (r) {
+                clearTimeout(timer);
+                if (r.status === 404) return { naoExiste: true };
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            });
+    }
+
+    // Tenta a ViaCEP; se ela falhar (fora do ar, bloqueio), tenta a BrasilAPI.
+    // As duas respondem com nomes de campos diferentes, então padronizamos aqui.
+    function consultarCep(cep) {
+        return buscarJson(API_CEP.replace('{cep}', cep))
+            .then(function (d) {
+                if (d.naoExiste || d.erro) return null; // CEP não existe
+                return { rua: d.logradouro, bairro: d.bairro, cidade: d.localidade, uf: d.uf };
+            })
+            .catch(function () {
+                return buscarJson(API_CEP_RESERVA.replace('{cep}', cep)).then(function (d) {
+                    if (d.naoExiste || !d.city) return null;
+                    return { rua: d.street, bairro: d.neighborhood, cidade: d.city, uf: d.state };
+                });
+            });
+    }
+
+    function ligarCep() {
+        var cep = $('#ro-cep');
+
+        cep.addEventListener('input', function () {
+            var d = soDigitos(cep.value).slice(0, 8);
+            cep.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d; // máscara 00000-000
+
+            if (d.length < 8) { statusCep('', ''); ultimoCepBuscado = ''; esconderDica(); return; }
+            if (d === ultimoCepBuscado) return;
+            ultimoCepBuscado = d;
+
+            // CEP novo: limpa o endereço do CEP anterior antes de buscar
+            $('#ro-rua').value = ''; $('#ro-bairro').value = ''; $('#ro-cidade').value = '';
+            statusCep('Buscando endereço...', 'loading');
+            consultarCep(d).then(function (end) {
+                if (d !== ultimoCepBuscado) return; // o cliente já mudou o CEP: ignora a resposta antiga
+                mostrarEndereco();
+                if (!end) {
+                    statusCep('CEP não encontrado. Confira os números ou digite o endereço.', 'erro');
+                    esconderDica();
+                    return;
+                }
+                $('#ro-rua').value = end.rua || '';
+                $('#ro-bairro').value = end.bairro || '';
+                $('#ro-cidade').value = end.cidade ? end.cidade + '/' + end.uf : '';
+                statusCep('Endereço encontrado', 'ok');
+                sugerirLoja(end.cidade);
+                if (!valor('ro-numero')) $('#ro-numero').focus();
+                atualizar();
+            }).catch(function () {
+                if (d !== ultimoCepBuscado) return;
+                mostrarEndereco();
+                statusCep('Não conseguimos buscar agora. Digite o endereço abaixo.', 'erro');
+            });
+        });
+
+        $('#ro-sem-cep').addEventListener('click', function () {
+            mostrarEndereco();
+            $('#ro-rua').focus();
+        });
+    }
+
+    // Se a cidade do CEP tem loja da Roma, mostramos uma dica com atalho
+    function esconderDica() { $('#ro-cep-tip').hidden = true; }
+    function sugerirLoja(cidade) {
+        var dica = $('#ro-cep-tip');
+        var daCidade = [];
+        for (var i = 0; i < LOJAS.length; i++) if (LOJAS[i].cidade === cidade) daCidade.push(LOJAS[i]);
+
+        if (daCidade.length === 0 || estado.loja !== LOJA_INDICACAO) { esconderDica(); return; }
+
+        if (daCidade.length === 1) {
+            var l = daCidade[0];
+            dica.innerHTML = '<span>Temos loja em <strong>' + cidade + '</strong>: ' + l.endereco + '.</span>' +
+                             '<button type="button" data-escolher="' + l.nome + '">Escolher esta loja</button>';
+        } else {
+            dica.innerHTML = '<span>Temos <strong>' + daCidade.length + ' lojas em ' + cidade + '</strong>. ' +
+                             'Com o seu CEP, o vendedor indica a mais perto.</span>';
+        }
+        dica.hidden = false;
+
+        var botao = dica.querySelector('[data-escolher]');
+        if (botao) botao.addEventListener('click', function () {
+            var card = root.querySelector('.ro-store[data-loja="' + this.getAttribute('data-escolher') + '"]');
+            if (card) card.click(); // reaproveita o mesmo clique da etapa 2
+            esconderDica();
+        });
+    }
+
+    function enderecoTexto() {
+        var partes = [];
+        var rua = valor('ro-rua'), num = valor('ro-numero'), bairro = valor('ro-bairro'), cidade = valor('ro-cidade');
+        if (rua) partes.push(rua + (num ? ', ' + num : ''));
+        if (bairro) partes.push(bairro);
+        if (cidade) partes.push(cidade);
+        return partes.join(' - ');
+    }
+
     function dadosOk() {
         var email = valor('ro-email');
         return valor('ro-nome').length >= 2 &&
                soDigitos(valor('ro-tel')).length >= 10 &&
-               valor('ro-veiculo').length >= 2 &&
+               valor('ro-modelo').length >= 2 &&
+               anoOk() &&
+               cepOk() &&
                (email === '' || /^\S+@\S+\.\S+$/.test(email));
     }
 
@@ -1417,14 +2757,29 @@
         var tel = valor('ro-tel');
         var nome = valor('ro-nome');
         var placa = valor('ro-placa');
-        var veiculo = valor('ro-veiculo');
+        var modelo = valor('ro-modelo');
+        var ano = valor('ro-ano');
+        var cepTxt = valor('ro-cep');
+
+        // CEP obrigatório só quando pediu indicação de loja: o rótulo muda junto
+        var obrig = cepObrigatorio();
+        $('#ro-cep-tag').innerHTML = obrig ? '<em>*</em>' : '(opcional)';
+        var ajuda = $('#ro-cep-ajuda');
+        ajuda.textContent = obrig
+            ? 'Como você pediu indicação de loja, informe o CEP para o vendedor achar a mais perto.'
+            : 'Ajuda o vendedor a indicar a loja mais perto de você.';
+        ajuda.classList.toggle('is-required', obrig);
 
         preencher('servico', estado.servicos.join(', '), 'A escolher');
         preencher('loja', estado.loja ? lojaComEndereco() : '', 'A escolher');
         preencher('dia', estado.data ? dataPorExtenso(estado.data) : '', 'A escolher');
         preencher('periodo', estado.periodo ? estado.periodo + ' (ordem de chegada)' : '', 'A escolher');
-        preencher('cliente', nome ? nome + (tel ? ' | ' + tel : '') : '', 'A preencher');
-        preencher('veiculo', veiculo ? veiculo + (placa ? ' | ' + placa : '') : '', 'A preencher');
+        preencher('cliente', nome ? nome + (tel ? ' | ' + tel : '') + (cepTxt.length === 9 ? ' | CEP ' + cepTxt : '') : '', 'A preencher');
+        var veic = [];
+        if (modelo) veic.push(modelo);
+        if (ano) veic.push(ano);
+        if (placa) veic.push(placa);
+        preencher('veiculo', veic.join(' | '), 'A preencher');
 
         var faltam = etapasFaltando();
         var feitas = 5 - faltam.length;
@@ -1474,6 +2829,8 @@
         var email = valor('ro-email');
         var placa = valor('ro-placa');
         var obs = valor('ro-obs');
+        var cep = valor('ro-cep');
+        var endereco = enderecoTexto();
 
         // Linhas da mensagem. As vazias (null) são descartadas no laço abaixo.
         var linhas = [
@@ -1488,8 +2845,11 @@
             '*Nome:* ' + valor('ro-nome'),
             '*Telefone:* ' + valor('ro-tel'),
             email ? '*E-mail:* ' + email : null,
-            '*Veículo:* ' + valor('ro-veiculo'),
+            '*Modelo do veículo:* ' + valor('ro-modelo'),
+            '*Ano:* ' + valor('ro-ano'),
             placa ? '*Placa:* ' + placa : null,
+            cep ? '*CEP:* ' + cep : null,
+            endereco ? '*Endereço:* ' + endereco : null,
             obs ? '*Observação:* ' + obs : null
         ];
 
@@ -1510,7 +2870,9 @@
         var email = valor('ro-email');
         $('#ro-nome').classList.toggle('is-invalid', valor('ro-nome').length < 2);
         $('#ro-tel').classList.toggle('is-invalid', soDigitos(valor('ro-tel')).length < 10);
-        $('#ro-veiculo').classList.toggle('is-invalid', valor('ro-veiculo').length < 2);
+        $('#ro-modelo').classList.toggle('is-invalid', valor('ro-modelo').length < 2);
+        $('#ro-ano').classList.toggle('is-invalid', !anoOk());
+        $('#ro-cep').classList.toggle('is-invalid', !cepOk());
         $('#ro-email').classList.toggle('is-invalid', email !== '' && !/^\S+@\S+\.\S+$/.test(email));
     }
 
