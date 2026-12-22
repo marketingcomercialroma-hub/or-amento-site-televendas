@@ -176,6 +176,35 @@
     .ro-service[aria-pressed="true"] .ro-service-check { background: var(--ro-yellow); border-color: var(--ro-yellow); color: var(--ro-navy); }
 
     .ro-extra { margin-top: 16px; display: none; }
+    .ro-extra--placa {
+        background: var(--ro-yellow-soft); border: 1.5px solid var(--ro-yellow); border-radius: 14px; padding: 14px 16px;
+    }
+    .ro-extra--placa .ro-field { max-width: 360px; }
+    .ro-field-help { font-size: 12.5px; color: #5c4a00; line-height: 1.4; }
+
+    /* Aviso grifado da etapa 4 */
+    .ro-alert {
+        display: flex; gap: 14px; align-items: center;
+        background: var(--ro-navy); color: #fff; border-radius: 14px;
+        padding: 14px 18px; margin: -4px 0 18px;
+        box-shadow: 0 8px 18px rgba(11,29,69,0.18);
+    }
+    .ro-alert-ico {
+        width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+        background: var(--ro-yellow); color: var(--ro-navy);
+        display: flex; align-items: center; justify-content: center;
+    }
+    .ro-alert-ico svg { width: 24px; height: 24px; }
+    .ro-alert strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 900; text-transform: uppercase; line-height: 1.25; }
+    /* "Marca-texto" amarelo atrás da frase */
+    .ro-wrap .ro-alert mark {
+        background: var(--ro-yellow); color: var(--ro-navy);
+        padding: 2px 8px; border-radius: 5px;
+        -webkit-box-decoration-break: clone; box-decoration-break: clone; /* o grifo acompanha a quebra de linha */
+    }
+    /* "> div > span" pega só o texto, e não o círculo do ícone (que também é um span) */
+    .ro-alert > div > span { display: block; font-size: 13.5px; color: #dbe2ee; margin-top: 6px; line-height: 1.45; }
+    .ro-alert b { color: var(--ro-yellow); }
     .ro-extra.is-open { display: block; }
 
     /* =========================================
@@ -544,6 +573,9 @@
         .ro-periods { grid-template-columns: 1fr 1fr; }
         .ro-period { flex-direction: column; text-align: center; padding: 16px 10px; gap: 8px; }
         .ro-fields, .ro-addr { grid-template-columns: 1fr; }
+        .ro-alert { align-items: flex-start; padding: 14px; }
+        .ro-alert strong { font-size: 14.5px; line-height: 1.5; }
+        .ro-alert-ico { width: 38px; height: 38px; }
         .ro-wrap .ro-send--inline { width: 100%; min-width: 0; padding: 15px 16px; font-size: 14px; }
         .ro-trust { padding: 54px 16px 60px; }
         .ro-trust-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -633,6 +665,16 @@
             <!-- Os cards são criados pelo JavaScript a partir da lista SERVICOS -->
             <div class="ro-services" id="ro-services"></div>
 
+            <!-- Aparece quando marca um serviço com "pedePlaca: true" (freios, suspensão, troca de óleo).
+                 A placa digitada aqui é copiada sozinha para o campo Placa da etapa 5 (e vice-versa). -->
+            <div class="ro-extra ro-extra--placa" id="ro-extra-placa">
+                <div class="ro-field">
+                    <label for="ro-placa-servico">Placa do veículo <em>*</em> <span>(para orçamento de <b id="ro-placa-motivo">revisão</b>)</span></label>
+                    <input class="ro-input ro-input--plate" id="ro-placa-servico" type="text" maxlength="7" placeholder="ABC1D23" autocomplete="off" data-placa>
+                    <p class="ro-field-help">Com a placa, o vendedor identifica as peças certas do seu carro. Ela já vai preenchida lá nos seus dados.</p>
+                </div>
+            </div>
+
             <!-- Aparece só quando "Pneus" está marcado -->
             <div class="ro-extra" id="ro-extra-pneu">
                 <div class="ro-field">
@@ -700,7 +742,15 @@
                 <div class="ro-step-num"><span>4</span><svg aria-hidden="true"><use href="#ro-i-check"></use></svg></div>
                 <div>
                     <h2>Manhã ou tarde?</h2>
-                    <p>Não trabalhamos com horário marcado: o atendimento é por ordem de chegada.</p>
+                    <p>Escolha o período em que você vai até a loja.</p>
+                </div>
+            </div>
+            <!-- AVISO EM DESTAQUE (pedido do supervisor de vendas) -->
+            <div class="ro-alert" role="note">
+                <span class="ro-alert-ico"><svg aria-hidden="true"><use href="#ro-i-relogio"></use></svg></span>
+                <div>
+                    <strong><mark>Não trabalhamos com horário marcado.</mark></strong>
+                    <span>O atendimento na loja é por <b>ordem de chegada</b>, inclusive para quem fecha o orçamento pelo televendas.</span>
                 </div>
             </div>
             <p class="ro-period-title" id="ro-period-title">Escolha primeiro o dia no calendário.</p>
@@ -716,7 +766,7 @@
             </div>
             <div class="ro-hint">
                 <svg aria-hidden="true"><use href="#ro-i-relogio"></use></svg>
-                <div>O período ajuda a loja a se organizar para receber você. <strong>Chegou, é atendido na ordem de chegada</strong>, e o vendedor confirma tudo pelo WhatsApp.</div>
+                <div>O período ajuda a loja a se organizar para receber você. O vendedor confirma tudo pelo WhatsApp.</div>
             </div>
         </section>
 
@@ -739,12 +789,12 @@
                     <input class="ro-input" id="ro-tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 99999-9999" maxlength="15">
                 </div>
                 <div class="ro-field">
-                    <label for="ro-email">E-mail <span>(opcional)</span></label>
+                    <label for="ro-email">E-mail <em>*</em></label>
                     <input class="ro-input" id="ro-email" type="email" autocomplete="email" placeholder="voce@email.com">
                 </div>
                 <div class="ro-field">
-                    <label for="ro-placa">Placa <span>(opcional)</span></label>
-                    <input class="ro-input ro-input--plate" id="ro-placa" type="text" maxlength="7" placeholder="ABC1D23" autocomplete="off">
+                    <label for="ro-placa">Placa <em>*</em></label>
+                    <input class="ro-input ro-input--plate" id="ro-placa" type="text" maxlength="7" placeholder="ABC1D23" autocomplete="off" data-placa>
                 </div>
                 <div class="ro-field">
                     <label for="ro-modelo">Modelo do veículo <em>*</em></label>
@@ -761,7 +811,7 @@
                     <p id="ro-cep-ajuda">Ajuda o vendedor a indicar a loja mais perto de você.</p>
                 </div>
                 <div class="ro-field">
-                    <label for="ro-cep">CEP <span id="ro-cep-tag">(opcional)</span></label>
+                    <label for="ro-cep">CEP <span id="ro-cep-tag"><em>*</em></span></label>
                     <input class="ro-input" id="ro-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code">
                     <p class="ro-cep-status" id="ro-cep-status" aria-live="polite"></p>
                 </div>
@@ -2114,12 +2164,13 @@
     var FECHAMENTOS_EXTRAS = [];
 
     // Etapa 1: serviços. "icone" é o nome do símbolo SVG lá em cima (ro-i-...)
+    // pedePlaca: true -> ao marcar esse serviço, aparece o campo de placa na etapa 1
     var SERVICOS = [
         { nome: 'Pneus',                       desc: 'Pneus novos, troca e montagem',        icone: 'pneu' },
         { nome: 'Alinhamento e balanceamento', desc: 'Volante torto ou carro puxando',       icone: 'volante' },
-        { nome: 'Freios',                      desc: 'Pastilhas, discos e ruído ao frear',   icone: 'freio' },
-        { nome: 'Suspensão',                   desc: 'Amortecedores, bandeja e barulhos',    icone: 'mola' },
-        { nome: 'Troca de óleo',               desc: 'Óleo de motor e filtros',              icone: 'oleo' },
+        { nome: 'Freios',                      desc: 'Pastilhas, discos e ruído ao frear',   icone: 'freio',   pedePlaca: true },
+        { nome: 'Suspensão',                   desc: 'Amortecedores, bandeja e barulhos',    icone: 'mola',    pedePlaca: true },
+        { nome: 'Troca de óleo',               desc: 'Óleo de motor e filtros',              icone: 'oleo',    pedePlaca: true },
         { nome: 'Check-up de segurança',       desc: 'Checklist preventivo gratuito',        icone: 'revisao' },
         { nome: 'Outro serviço',               desc: 'Conte na observação',                  icone: 'outro' }
     ];
@@ -2146,6 +2197,9 @@
 
     // Busca de CEP: ViaCEP (gratuito, sem cadastro). Se falhar, tenta a BrasilAPI.
     // {cep} é trocado pelos 8 números digitados.
+    // true = CEP sempre obrigatório. false = só quando o cliente pede indicação de loja.
+    var CEP_SEMPRE_OBRIGATORIO = true;
+
     var API_CEP = 'https://viacep.com.br/ws/{cep}/json/';
     var API_CEP_RESERVA = 'https://brasilapi.com.br/api/cep/v1/{cep}';
 
@@ -2328,6 +2382,7 @@
 
             // Campo de medida só aparece quando "Pneus" está marcado
             $('#ro-extra-pneu').classList.toggle('is-open', estado.servicos.indexOf('Pneus') > -1);
+            atualizarCampoPlaca();
             atualizar();
         });
     }
@@ -2566,10 +2621,19 @@
             tel.value = f;
         });
 
-        var placa = $('#ro-placa');
-        placa.addEventListener('input', function () {
-            placa.value = placa.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
-        });
+        // PLACA: os dois campos (etapa 1 e etapa 5) têm o atributo data-placa.
+        // Digitou em um, o valor é copiado para o outro: o cliente digita só uma vez.
+        var camposPlaca = root.querySelectorAll('[data-placa]');
+        for (var p = 0; p < camposPlaca.length; p++) {
+            camposPlaca[p].addEventListener('input', function () {
+                var limpo = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
+                for (var q = 0; q < camposPlaca.length; q++) {
+                    if (camposPlaca[q].value !== limpo) camposPlaca[q].value = limpo;
+                    camposPlaca[q].classList.remove('is-invalid');
+                }
+                atualizar();
+            });
+        }
 
         // Ano: só números, no máximo 4
         var ano = $('#ro-ano');
@@ -2598,8 +2662,29 @@
         return a >= 1950 && a <= ANO_ATUAL + 1;
     }
 
-    // O CEP só é obrigatório quando o cliente pediu para o vendedor indicar a loja
-    function cepObrigatorio() { return estado.loja === LOJA_INDICACAO; }
+    // Placa válida: antiga (ABC1234) ou Mercosul (ABC1D23)
+    function placaOk() { return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(valor('ro-placa')); }
+
+    // Algum serviço marcado pede placa? (freios, suspensão, troca de óleo)
+    function servicosQuePedemPlaca() {
+        var lista = [];
+        for (var i = 0; i < SERVICOS.length; i++) {
+            if (SERVICOS[i].pedePlaca && estado.servicos.indexOf(SERVICOS[i].nome) > -1) lista.push(SERVICOS[i].nome.toLowerCase());
+        }
+        return lista;
+    }
+
+    // Mostra/esconde o campo de placa da etapa 1 e escreve o motivo ("freios e suspensão")
+    function atualizarCampoPlaca() {
+        var lista = servicosQuePedemPlaca();
+        $('#ro-extra-placa').classList.toggle('is-open', lista.length > 0);
+        if (lista.length) {
+            var texto = lista.length === 1 ? lista[0] : lista.slice(0, -1).join(', ') + ' e ' + lista[lista.length - 1];
+            $('#ro-placa-motivo').textContent = texto;
+        }
+    }
+
+    function cepObrigatorio() { return CEP_SEMPRE_OBRIGATORIO || estado.loja === LOJA_INDICACAO; }
     function cepOk() {
         var d = soDigitos(valor('ro-cep'));
         return cepObrigatorio() ? d.length === 8 : (d.length === 0 || d.length === 8);
@@ -2723,14 +2808,16 @@
         return partes.join(' - ');
     }
 
+    // Todos os dados pessoais e do veículo são obrigatórios (só número e observação são opcionais)
+    function emailOk() { return /^\S+@\S+\.\S+$/.test(valor('ro-email')); }
     function dadosOk() {
-        var email = valor('ro-email');
         return valor('ro-nome').length >= 2 &&
                soDigitos(valor('ro-tel')).length >= 10 &&
+               emailOk() &&
+               placaOk() &&
                valor('ro-modelo').length >= 2 &&
                anoOk() &&
-               cepOk() &&
-               (email === '' || /^\S+@\S+\.\S+$/.test(email));
+               cepOk();
     }
 
     /* =====================================================
@@ -2746,6 +2833,7 @@
     function etapasFaltando() {
         var faltam = [];
         if (estado.servicos.length === 0) faltam.push({ etapa: 1, nome: 'serviço' });
+        else if (servicosQuePedemPlaca().length && !placaOk()) faltam.push({ etapa: 1, nome: 'placa' });
         if (!estado.loja) faltam.push({ etapa: 2, nome: 'loja' });
         if (!estado.data) faltam.push({ etapa: 3, nome: 'dia' });
         if (!estado.periodo) faltam.push({ etapa: 4, nome: 'período' });
@@ -2761,14 +2849,15 @@
         var ano = valor('ro-ano');
         var cepTxt = valor('ro-cep');
 
-        // CEP obrigatório só quando pediu indicação de loja: o rótulo muda junto
+        // Rótulo e texto do CEP acompanham a regra (CEP_SEMPRE_OBRIGATORIO / indicação de loja)
         var obrig = cepObrigatorio();
         $('#ro-cep-tag').innerHTML = obrig ? '<em>*</em>' : '(opcional)';
         var ajuda = $('#ro-cep-ajuda');
-        ajuda.textContent = obrig
-            ? 'Como você pediu indicação de loja, informe o CEP para o vendedor achar a mais perto.'
+        var pediuIndicacao = estado.loja === LOJA_INDICACAO;
+        ajuda.textContent = pediuIndicacao
+            ? 'Como você pediu indicação de loja, o CEP ajuda o vendedor a achar a mais perto.'
             : 'Ajuda o vendedor a indicar a loja mais perto de você.';
-        ajuda.classList.toggle('is-required', obrig);
+        ajuda.classList.toggle('is-required', pediuIndicacao);
 
         preencher('servico', estado.servicos.join(', '), 'A escolher');
         preencher('loja', estado.loja ? lojaComEndereco() : '', 'A escolher');
@@ -2822,6 +2911,10 @@
             setTimeout(function () { passo.classList.remove('is-alert'); }, 1600);
 
             if (faltam[0].etapa === 5) marcarCamposInvalidos();
+            if (faltam[0].etapa === 1 && faltam[0].nome === 'placa') {
+                $('#ro-placa-servico').classList.add('is-invalid');
+                $('#ro-placa-servico').focus({ preventScroll: true });
+            }
             return;
         }
 
@@ -2847,7 +2940,7 @@
             email ? '*E-mail:* ' + email : null,
             '*Modelo do veículo:* ' + valor('ro-modelo'),
             '*Ano:* ' + valor('ro-ano'),
-            placa ? '*Placa:* ' + placa : null,
+            '*Placa:* ' + placa,
             cep ? '*CEP:* ' + cep : null,
             endereco ? '*Endereço:* ' + endereco : null,
             obs ? '*Observação:* ' + obs : null
@@ -2873,7 +2966,8 @@
         $('#ro-modelo').classList.toggle('is-invalid', valor('ro-modelo').length < 2);
         $('#ro-ano').classList.toggle('is-invalid', !anoOk());
         $('#ro-cep').classList.toggle('is-invalid', !cepOk());
-        $('#ro-email').classList.toggle('is-invalid', email !== '' && !/^\S+@\S+\.\S+$/.test(email));
+        $('#ro-email').classList.toggle('is-invalid', !emailOk());
+        $('#ro-placa').classList.toggle('is-invalid', !placaOk());
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
